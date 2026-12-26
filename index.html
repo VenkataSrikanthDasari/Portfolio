@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Srikanth Dasari · Senior GIS Developer</title>
+  <meta name="description" content="Srikanth Dasari, Senior GIS Developer: ArcGIS Enterprise architecture and migration, Experience Builder custom widgets, FME automation and web GIS applications.">
+  <meta property="og:title" content="Srikanth Dasari · Senior GIS Developer">
+  <meta property="og:description" content="ArcGIS Enterprise, Experience Builder widgets, FME automation and web GIS apps.">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Apply the saved light/dark theme before the page paints -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-bs-theme", t);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bg="network" data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -45%" data-bs-smooth-scroll="true" tabindex="0">
+
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top site-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
+        <img class="brand-photo" src="img/profile.jpg" alt="" width="34" height="34"><span>Srikanth Dasari</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <button id="themeToggle" class="btn btn-sm btn-outline-secondary rounded-pill" type="button" aria-label="Switch between light and dark theme">
+          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+        </button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#widgets">Widgets</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <header id="top" class="hero" data-bg="network">
+      <!-- Background. Four designs are built in; js/data.js picks one with heroBackground ("network", "panel", "waves" or "glow"). -->
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow glow-1"></span>
+        <span class="glow glow-2"></span>
+        <span class="glow glow-3"></span>
+        <span class="hex-layer"></span>
+        <span class="color-panel"></span>
+        <canvas class="net-canvas" id="netCanvas"></canvas>
+        <svg class="waves" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="wave wave-1" d="M0 160 C 240 100, 480 220, 720 170 S 1200 90, 1440 150 L1440 320 L0 320 Z"/>
+          <path class="wave wave-2" d="M0 210 C 260 160, 520 260, 780 215 S 1220 150, 1440 205 L1440 320 L0 320 Z"/>
+          <path class="wave wave-3" d="M0 260 C 300 225, 560 300, 840 262 S 1240 220, 1440 258 L1440 320 L0 320 Z"/>
+        </svg>
+      </div>
+
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <img class="hero-photo hero-photo-sm d-lg-none mb-4" src="img/profile.jpg" alt="Srikanth Dasari" width="132" height="132">
+            <p class="eyebrow mb-2"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i><span data-bind="title"></span></p>
+            <h1 class="display-4 fw-bold mb-3">Hi, I'm <span class="text-accent" data-bind="name"></span>.</h1>
+            <p class="lead mb-3">I build <span id="typed" class="typed fw-semibold"></span><span class="caret" aria-hidden="true"></span></p>
+            <p class="text-body-secondary mb-4 hero-summary" data-bind="summary"></p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#projects" class="btn btn-accent btn-lg rounded-pill px-4"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>See my work</a>
+              <a href="#contact" class="btn btn-outline-secondary btn-lg rounded-pill px-4"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Get in touch</a>
+              <a id="resumeBtn" href="#" class="btn btn-link btn-lg d-none" download><i class="bi bi-file-earmark-arrow-down me-1" aria-hidden="true"></i>Download resume</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="d-none d-lg-flex justify-content-center mb-4">
+              <img class="hero-photo" src="img/profile.jpg" alt="Srikanth Dasari" width="260" height="260">
+            </div>
+            <div class="row g-3 stats">
+              <div class="col-6"><div class="stat-card"><div class="stat-num"><span class="counter" data-count-years>0</span>+</div><div class="stat-label">Years in GIS development</div></div></div>
+              <div class="col-6"><div class="stat-card"><div class="stat-num"><span class="counter" data-count-from="experience">0</span></div><div class="stat-label">Companies</div></div></div>
+              <div class="col-6"><div class="stat-card"><div class="stat-num"><span class="counter" data-count-from="projects">0</span></div><div class="stat-label">Projects featured</div></div></div>
+              <div class="col-6"><div class="stat-card"><div class="stat-num"><span class="counter" data-count-to="30">0</span>%</div><div class="stat-label">Fewer FME deployment errors</div></div></div>
+            </div>
+          </div>
+        </div>
+        <a href="#about" class="scroll-hint" aria-label="Scroll to About"><i class="bi bi-chevron-double-down" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">About</p>
+          <h2>What I bring</h2>
+        </div>
+        <div id="highlights" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Experience</p>
+          <h2>Where I've worked</h2>
+          <p class="text-body-secondary">Select a project to see what I did on it.</p>
+        </div>
+        <ol id="timeline" class="timeline list-unstyled"></ol>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Projects</p>
+          <h2>Selected work</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+          <div id="projectFilters" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter projects"></div>
+          <div class="ms-md-auto project-search">
+            <label for="projectSearch" class="visually-hidden">Search projects</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <input id="projectSearch" type="search" class="form-control" placeholder="Search by client or technology">
+            </div>
+          </div>
+        </div>
+        <div id="projectGrid" class="row g-4"></div>
+        <p id="projectEmpty" class="text-body-secondary d-none">No projects match that search.</p>
+      </div>
+    </section>
+
+    <!-- Widgets -->
+    <section id="widgets" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Widgets</p>
+          <h2>Custom widgets I've built</h2>
+        </div>
+        <ul class="nav nav-pills mb-4 gap-2" id="widgetTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="exb-tab" data-bs-toggle="pill" data-bs-target="#exb-pane" type="button" role="tab" aria-controls="exb-pane" aria-selected="true">Experience Builder · React</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="ng-tab" data-bs-toggle="pill" data-bs-target="#ng-pane" type="button" role="tab" aria-controls="ng-pane" aria-selected="false">Angular 17 · OpenLayers</button>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="exb-pane" role="tabpanel" aria-labelledby="exb-tab" tabindex="0">
+            <div class="row g-3" data-widgets="exb-mobile"></div>
+          </div>
+          <div class="tab-pane fade" id="ng-pane" role="tabpanel" aria-labelledby="ng-tab" tabindex="0">
+            <div class="row g-3" data-widgets="angular17"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Skills</p>
+          <h2>Tools of the trade</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+          <div id="skillFilters" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter skills"></div>
+          <div class="ms-md-auto project-search">
+            <label for="skillSearch" class="visually-hidden">Search skills</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <input id="skillSearch" type="search" class="form-control" placeholder="Find a skill">
+            </div>
+          </div>
+        </div>
+        <div id="skillCloud" class="skill-cloud"></div>
+        <p class="small text-body-secondary mt-3 mb-0"><i class="bi bi-hand-index me-1" aria-hidden="true"></i>Select a skill to see the projects where I used it.</p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Education &amp; certifications</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 class="h5 mb-3"><i class="bi bi-mortarboard me-2 text-accent" aria-hidden="true"></i>Education</h3>
+            <div id="educationList" class="vstack gap-3"></div>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="h5 mb-3"><i class="bi bi-patch-check me-2 text-accent" aria-hidden="true"></i>Certifications</h3>
+            <div id="certList" class="vstack gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <p class="eyebrow">Contact</p>
+              <h2 class="mb-3">Let's work together</h2>
+              <p class="text-body-secondary mb-0">Need help with ArcGIS Enterprise, a custom widget or an FME workflow? Email or call me, or find me on GitHub and LinkedIn.</p>
+            </div>
+            <div class="col-lg-5">
+              <div class="vstack gap-2">
+                <div class="d-flex gap-2">
+                  <a id="emailLink" class="btn btn-accent rounded-pill flex-grow-1 text-truncate" href="#"><i class="bi bi-envelope-fill me-2" aria-hidden="true"></i><span id="emailText"></span></a>
+                  <button id="copyEmail" class="btn btn-outline-secondary rounded-pill" type="button" aria-label="Copy email address"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
+                </div>
+                <a id="phoneLink" class="btn btn-outline-secondary rounded-pill d-none" href="#"><i class="bi bi-telephone-fill me-2" aria-hidden="true"></i><span id="phoneText"></span></a>
+                <div class="d-flex gap-2">
+                  <a id="githubLink" class="btn btn-outline-secondary rounded-pill flex-grow-1 d-none" href="#" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>GitHub</a>
+                  <a id="linkedinLink" class="btn btn-outline-secondary rounded-pill flex-grow-1 d-none" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 border-top">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small text-body-secondary">
+      <span>© <span id="year"></span> Srikanth Dasari
+        <a id="footGithub" class="link-secondary ms-2 d-none" href="#" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+        <a id="footLinkedin" class="link-secondary ms-2 d-none" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+      </span>
+      <a href="#top" class="link-secondary text-decoration-none"><i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i>Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Project details dialog -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title h5 mb-1" id="projectModalTitle"></h2>
+            <div class="small text-body-secondary" id="projectModalMeta"></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="projectModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy confirmation -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="copyToast" class="toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body"><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>Email address copied</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <button id="toTop" class="btn btn-accent rounded-circle to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <noscript><div class="container py-5">This page needs JavaScript to show its content.</div></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
